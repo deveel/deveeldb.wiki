@@ -14,6 +14,7 @@ Advantages of this approach versus a network instance are the following:
 
 The disadvantages deriving form the use of such approach:
 * Only one application at a time can access a database
+* t can be consumed only by .NET/Mono applications
 
 Please refer to [[this guide|Embedded System]] to learn how to use DeveelDB within your application
 
