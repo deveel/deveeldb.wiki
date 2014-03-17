@@ -22,14 +22,34 @@ If you're using Visual Studio, right click on your project, select _Manage NuGet
 
 Alternatively to the previous approaches, it is also possible to download the sources of the project (hosted on GitHub) and compile them yourself.
 
-To compile the project it is requested a version of **Visual Studio 10** (or higher), **MonoDevelop 2.6** (or higer), or **NAnt 0.85** (or higher).
+To compile the project it is requested a version of **Visual Studio 10** (or higher), **MonoDevelop 2.6** (or higer).
 
 **Note:** this approach is not recommended, while is strongly suggested to use one of the other options for obtaining the binary distributions of the library.
 
 ## Configure The System
 
+Before you can use an embedded database, you must first create an instance of the database controller, which is a coordinator between the various instances of the databases in your application.
+
+``` CSharp
+var config = new DbConfig();
+var controller = DbController.Create(config);
+```
+
+When creating a controller, it is necessary to pass the global configuration for the system: this will act as the fundamental configuration for all the instances of the databases opened or created with the controller.
+When explicitly specified, a database can be created or opened with a different configuration, that will be merged with the parent one.
+
+If no configuration is passed to the initialization, the default configuration will be applied.
+
 ## Create A Database
 
+One the application has created or obtained an instance of `DbController`, it will be possible to use this to create a new database and starting operating with it.
+
+``` CSharp
+var dbSystem = controller.CreateDatabase("TestDb", "SA", "123456");
+```
+
+*NOTE:* Pay attention calling this method: if a database with the same name already exists in the system, an exception will be thrown. Use the method `DatabaseExists(String)` provided by `DbController` if not sure.
+ 
 ## Open A Database
 
 ## Query A Database
