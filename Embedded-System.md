@@ -48,8 +48,47 @@ One the application has created or obtained an instance of `DbController`, it wi
 var dbSystem = controller.CreateDatabase("TestDb", "SA", "123456");
 ```
 
-*NOTE:* Pay attention calling this method: if a database with the same name already exists in the system, an exception will be thrown. Use the method `DatabaseExists(String)` provided by `DbController` if not sure.
+**NOTE:** Pay attention calling this method: if a database with the same name already exists in the system, an exception will be thrown. Use the method `DatabaseExists(String)` provided by `DbController` if not sure.
  
 ## Open A Database
 
-## Query A Database
+If a database was already created withing the context of the application, it is possible to invoke the methods `StartDatabase` *or* `ConnectToDatabase` to access it.
+
+### Starting A Database
+
+The code show below explains how to start a new instance of a database *TestDb*, that was not already started within the current execution context (`DbController`).
+
+``` CSharp
+var dbSystem = controller.StartDatabase("TestDb");
+```
+
+Once this method is called, a reference to the database is hold by the context and a subsequent call to it will provoke an exception.
+
+### Connecting To A Database
+
+If an existing database was already started within the context of the application, it will be accessible using the method `ConnectToDatabase(String)' on the controller.
+
+``` CSharp
+var dbSystem = controller.ConnectToDatabase("TestDb");
+```
+
+## Querying A Database
+
+Either creating, starting or connecting to a database will return an object of type `DbSystem`: this interface can be used to safely obtain instances of ADO.NET `IDbConnection` that can be used to interact with the underlying database.
+
+``` CSharp
+var dbConfig = new DbConfig();
+var controller = DbController.Create(config);
+var dbSystem = controller.StartDatabase("TestDb");
+
+// To obtain a connection it is needed to provide authentication credentials
+var connection = dbSystem.GetConnection("SA", "123456");
+```
+
+An overloaded method of `GetConnection` allows the specification of the schema to land the connection: if no schema is specified, the default schema set in the configuration tree will be used.
+
+### Authenticated Connections
+
+To be able to obtain an instance of `IDbConnection` it will be required to make an authentication towards the users registered within the database.
+The first user registered is the creator of the database, which is assigned with the @SYSTEM role and has access to any statement. **Handle with care!**
+Other users can be created with the `CREATE USER` statement and will have access to the database limited to their roles and grants.
