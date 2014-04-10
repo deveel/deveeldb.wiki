@@ -19,6 +19,6 @@ A ''DeveelDB'' implements a set of schemata and tables for managing a system.
 - sql_types
 - trigger
 
-`INFORMATION_SCHEMA` Schema
+## `INFORMATION_SCHEMA` Schema
 
 ### Views
