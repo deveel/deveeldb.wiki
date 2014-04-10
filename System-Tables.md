@@ -1,7 +1,6 @@
 A ''DeveelDB'' implements a set of schemata and tables for managing a system.
 
 ## `SYSTEM` Schema
-============================
 
 ### Tables
 
@@ -21,6 +20,5 @@ A ''DeveelDB'' implements a set of schemata and tables for managing a system.
 - trigger
 
 `INFORMATION_SCHEMA` Schema
-============================
 
 ### Views
