@@ -4,12 +4,13 @@ Here below a list of the keys allowed in the connection string and their functio
 
 ### Mandatory Keys
 
-* _Host_
-* _User Name_
-* _Password_
+* _Data Source_ - This is the location where it'possible to find the database system; in case of an in-memory database, this must be set to `Memory`; for file-based databases, this can be set as `local` (requires the `Path` key to be provided) or the path where the system root is located (eg. `.\databases`, `\var\databases`, `C:\databases`)
+* _User Name_ - The name of the user to authenticate. In case the database is going to be created, this will be used as the name of the administrator of the database.
+* _Password_ - The password (in clear-text) used to identify the user. In case the database is going to be created, this will be used as the password of the administrator of the database.
 
 ### Additional Keys
 
+* _Host_
 * _Port_
 * _Database_
 * _Schema_
