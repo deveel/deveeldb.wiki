@@ -1,5 +1,17 @@
 When using **DeveelDB** from the ADO.NET client, it is required to specify a string (compliant to the standard format), that specifies the basic configurations for the connection context.
 
+Some examples:
+
+```
+Data Source=Memory;User=SA;Password=abc124;Max Cache=54098;Database=testdb;
+```
+```
+Data Source=.\data;User=SA;Password=&abc124;Database Name=test;
+```
+```
+Data Source=local;Path=.\data;User=SA;Password=abc124;Database=test;BootOrCreate=true;
+```
+
 Here below a list of the keys allowed in the connection string and their function.
 
 ### Mandatory Keys
