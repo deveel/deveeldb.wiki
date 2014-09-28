@@ -7,4 +7,38 @@ Anyway, since its primary nature as embedded system, the application model of **
 
 ***
 
+### A Practical Example
+
+Let's have a quick look on how to use fast DeveelDB within your application, using ADO.NET Native client (provided in the kernel library _deveeldb.dll_, under the namespace _Deveel.Data.Client_)
+
+``` c#
+
+// Setting the 'Data Source' key to 'Memory' creates an in-memory
+// database when the connection is opened. In this case we open a database named
+// 'testdb', but if this is not specified an error will be thrown when opening the
+// connection
+var connectionString = "Data Source=Memory;User Name=SA;Password=abc1234;Database=testdb"
+var connection = new DeveelDbConnection(connectionString);
+
+// now we open the connection: since it's backend by the heap of the machine, the
+// whole database system will be generated immediately.
+connection.Open();
+
+// Now we can alter the structure of the database, creating a table.
+// NOTE: since no 'Schema' was specified in the connection string, the user is set to the
+// 'APP' Schema, which is the default schema for the database (the table will be APP.test)
+var command = connection.CreateCommand();
+command.CommandText = "CREATE TABLE people (first_name VARCHAR, last_name VARCHAR, birth_date DATE, active BOOLEAN");
+command.ExecuteNonQuery();
+
+// Insert some data into the table using the 'named' parameter style
+command = new DeveelDbCommand(connection);
+command.CommandText = "INSERT INTO people SET first_name = :first_name, last_name = :last_name, birth_date = :date");
+command.Parameters.Add(":first_name", "Antonello");
+command.Parameters.Add(":last_name", "Provenzano");
+command.Parameters.Add(":birth_date", new DateTime(1980, 06,04));
+command.ExecuteNonQuery();
+
+```
+
 In this wiki you will find useful, but sparse, information about the features of **DeveelDB**. For any issue not answered within these pages, please refer to us at db@deveel.com.
