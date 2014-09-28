@@ -5,6 +5,8 @@ It provides **ACID transaction** (_serializable_) features, ensuring a stable da
 _At the present moment_ is under development a server (daemon) application to dispatch **DeveelDB** within a network, making it not just an embedded database system.
 Anyway, since its primary nature as embedded system, the application model of **DeveelDB** makes it _not requiring any socket connection, named pipe or other  network connection_ to issue commands to the database: this results in _almost zero latency_, _faster performances_, _more stability of data_ and _less security issues_.
 
+In this wiki you will find useful, but sparse, information about the features of **DeveelDB**. For any issue not answered within these pages, please refer to us at db@deveel.com.
+
 ***
 
 ### A Practical Example
@@ -39,6 +41,34 @@ command.Parameters.Add(":last_name", "Provenzano");
 command.Parameters.Add(":birth_date", new DateTime(1980, 06,04));
 command.ExecuteNonQuery();
 
+// Closes the connection, but doesn't dispose the memory block where the database is stored:  it is
+// possible to re-open it in a later moment
+connection.Close();
+
+// Disposing the connection will delete the database from the memory
+connection.Dispose();
 ```
 
-In this wiki you will find useful, but sparse, information about the features of **DeveelDB**. For any issue not answered within these pages, please refer to us at db@deveel.com.
+In the previous example code we were working with in-memory databases, which are persisted in memory until the disposal of the connection. In fact, the connection creates and disposed the handler for the database.
+
+To deal with file-based databases, the only thing you have to do is to change one parameter in the connection string: in fact, it is necessary to specify a folder path into the _Data Source_ to make the connection to handle a file-based system.
+
+``` csharp
+// The connection string tells the system to locate the base path at '.\databases'. Since no 'Path'
+// key was specified (that is intended as the database path), the database 'testdb' will be saved in
+// '.\databases\testdb', considering the name of the database as the name of the child folder to
+// create/open
+var connectionString = "Data Source=.\databases;User Name=SA;Password=abc1234;Database=testdb";
+var connection = new DeveelDbConnection(connectionString);
+
+// At this point, if the database 'testdb' was found at the path given, the connection
+// will open a channel to the database in the file-system (loading existing data, persisting
+// saved commits, etc), after authenticating against the saved user.
+connection.Open();
+...
+
+// Disposing the connection this time will only dispose the database handle beneath
+// but will persist the data into the file-system
+connection.Dispose();
+```
+As you can see, the whole set of commands haven't changed, but the behavior of the connection is totally different. In fact, if the database doesn't physically exist in the local file-system at the location given, and the key _BootOrCreate_ is not specified (or set to `false`), an exception will be thrown.
