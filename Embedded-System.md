@@ -4,17 +4,13 @@ Using DeveelDB as an embedded SQL-99 database management system is a simple task
 
 The DeveelDB kernel library is a standalone .NET module distributed under the Apache Pulic License (APL) 2.0, which makes it basically usable within commercial and non-commercial contexts. For further information about the limitations of the license, please refer to the [[Apache Official Website|http://www.apache.org/licenses/LICENSE-2.0.html]]
 
-### Packaged Downloads
-
-The compiled library can be obtained by downloading one of the packages freely distributed on [[GitHub Download Page|https://github.com/deveel/deveeldb/dowloads]].
-
 ### NuGet
 
-It is also possible to dynamically reference the kernel library by using [[NuGet|http://nuget.org]] system.
+It is possible to dynamically reference the kernel library by using [NuGet](http://nuget.org) system.
 
 Once selected your project, in the Package Management (PM) console type the following:
 
-`PM> install-package deveeldb`
+```PM> install-package deveeldb```
 
 If you're using Visual Studio, right click on your project, select _Manage NuGet Packages_, then search for _deveeldb_ in the _Online_ feed channel. Click on _Install_.
 
@@ -31,7 +27,7 @@ To compile the project it is requested a version of **Visual Studio 10** (or hig
 Before you can use an embedded database, you must first create an instance of the database controller, which is a coordinator between the various instances of the databases in your application.
 
 ``` CSharp
-var config = new DbConfig();
+var config = DbConfig.Default;
 var controller = DbController.Create(config);
 ```
 
@@ -92,3 +88,60 @@ An overloaded method of `GetConnection` allows the specification of the schema t
 To be able to obtain an instance of `IDbConnection` it will be required to make an authentication towards the users registered within the database.
 The first user registered is the creator of the database, which is assigned with the @SYSTEM role and has access to any statement. **Handle with care!**
 Other users can be created with the `CREATE USER` statement and will have access to the database limited to their roles and grants.
+
+### Full Usage Example
+
+Summing up all together, this that follows is a working example on how to interact with the embedded system.
+
+``` csharp
+// Create a configuration for the controller (for the default values, refer to the specific guide)
+var sysConfig = DbConfig.Default;
+// Sets the base path of the system to 'C:\data\': all the databases will be placed under
+// this path
+sysConfig.BasePath("C:\data");
+// set the system to use file-based storage
+sysConfig.StorageSystem("file");
+// Set a logger for events happening in the system (note: 'ConsoleLogger' is not
+// provided by the kernel library)
+sysConfig.LoggerType(typeof(ConsoleLogger));
+
+// Creates the
+var dbController = DbController.Create(dbConfig);
+
+// now create a configuration specific for the database
+var dbConfig = new DbConfig(sysConfig);
+dbConfig.DatabasePath(".\test");
+
+DbSystem dbSystem;
+if (dbController.DatabaseExists(dbConfig, "testdb")) {
+    dbSystem = dbController.StartDatabase(dbConfig,"testdb");
+} else {
+    dbSystem = dbController.CreateDatabase(dbConfig, "testdb", "SA", "abc1234"); 
+}
+
+using(var connection = dbSystem.GetConnection("SA", "abc1234")) {
+    var command = connection.CreateCommand();
+    command.CommandText = "CREATE USER 'antonello' SET PASSWORD '1234abc'";
+    command.ExecuteNonQuery();
+
+    command = connection.CreateCommand();
+    command.CommandTest = "GRANT ALL ON SCHEMA 'APP' TO 'antonello'";
+    command.ExecuteNonQuery();
+}
+
+using(var connection = dbSystem.GetConnection("antonello", "1234abc")) {
+    var command = connection.CreateCommand();
+    command.CommandText = "CREATE TABLE people (first_name VARCHAR(50), last_name VARCHAR, birth_date DATE)";
+    command.ExecuteNonQuery();
+
+    command = connection.CreateCommand();
+    command.CommandText = "INSERT INTO people SET first_name = :first_name, last_name = last_name, birth_date = :birth_date";
+    command.Parameters.Add(":first_name", "Antonello");
+    command.Parameters.Add("last_name", "Provenzano");
+    command.Parameters.Add(":birth_date", new DateTime(1980, 6, 4));
+    command.ExecuteNonQuery();
+}
+
+dbSystem.Dispose();
+
+```
