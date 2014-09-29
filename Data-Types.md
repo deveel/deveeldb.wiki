@@ -19,3 +19,26 @@ Anyway, in some situations (eg. some arithmetic functions), the value is cast to
 * **`FLOAT`**, **`REAL`**
 * **`DOUBLE`**
 * **`NUMERIC`**
+
+### Date/Time Types and Intervals
+
+* **`DATE`**
+* **`TIME`**
+* **`TIMESTAMP`**
+* **`DAY TO YEAR`**
+* **`HOUR TO SECOND`**
+* **`INTERVAL`**
+
+### String Types
+
+* **`CHAR`**
+* **`VARCHAR`**
+* **`LONGVARCHAR`**
+* **`STRING`**, **`CLOB`**
+
+### Binary Types
+
+* **`BINARY`**
+* **`VARBINARY`**
+* **`LONGVARBINARY`**
+* **`BLOB`**
