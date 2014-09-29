@@ -5,17 +5,17 @@ An easy example is the SQL type `TIMESTAMP`, that is mapped to the DeveelDB type
 
 ### Boolean Types
 
-**`BIT`**, **`BOOLEAN`** - The most elementary type, that holds a single bit that can be either 0 or 1. It supports assigned values from `false` and `true` and can be converted to a `NUMERIC` value.
+* **`BIT`**, **`BOOLEAN`** - The most elementary type, that holds a single bit that can be either 0 or 1. It supports assigned values from `false` and `true` and can be converted to a `NUMERIC` value.
 
 ### Numeric Types
 
 The system handles all the numeric types using the type `NUMERIC`, which supports big numbers, over the range of values handled by maximum wide of ranges of integers and floating numbers.
 Anyway, in some situations (eg. some arithmetic functions), the value is cast to a lower precision to be computed.
 
-**`TINYINT`**
-**`SMALLINT`**
-**`INT`**, **`INTEGER`**
-**`BIGINT`**
-**`FLOAT`**, **`REAL`**
-**`DOUBLE`**
-**`NUMERIC`**
+* **`TINYINT`**
+* **`SMALLINT`**
+* **`INT`**, **`INTEGER`**
+* **`BIGINT`**
+* **`FLOAT`**, **`REAL`**
+* **`DOUBLE`**
+* **`NUMERIC`**
