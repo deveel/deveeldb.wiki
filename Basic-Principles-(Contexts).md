@@ -1,4 +1,4 @@
-## Basic Principles: Operative Contexts
+## Operative Contexts
 
 A **DeveelDB** database system is organized in several operative contexts that are important to define the scope of the operations, the lifetime of services and variables, the rights and access to resources.
 
