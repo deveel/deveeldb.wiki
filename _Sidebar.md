@@ -1,3 +1,4 @@
 ## DeveelDB 2.0
 
-* [[Create a Database Context]]
+* Basic Principles
+ * [[Basic Principles (Contexts)]]
