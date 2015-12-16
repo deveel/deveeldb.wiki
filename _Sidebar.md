@@ -5,3 +5,4 @@
  * [[Transactions]]
  * [[Database object types]]
  * [[SQL parsing]]
+ * [[Query plan elements and processing]]
