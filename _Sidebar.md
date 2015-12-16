@@ -3,3 +3,5 @@
 * Basic Principles
  * [[Operative Contexts|Basic Principles (Contexts)]]
  * [[Transactions]]
+ * [[Database object types]]
+ * [[SQL parsing]]
