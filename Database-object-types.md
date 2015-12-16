@@ -2,6 +2,7 @@
 operations on tables:  
 - full row scan
 - clustered index search
+- index-guided scan
 
 ## Indexes
 ## Constraints
