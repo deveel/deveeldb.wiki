@@ -3,4 +3,4 @@
 It provides **ACID transaction** (_serializable_ is the only one supported right now) features<sup>(where one can read the full list of features?)</sup>, ensuring a stable data management within complex operations contexts<sup>what kind of complexity is mentioned here?</sup>.
 
 
-2009, http://www.codeproject.com/Articles/43241/DeveelDB-A-Brief-Introduction
+2009-10-22, Antonello Provenzano, http://www.codeproject.com/Articles/43241/DeveelDB-A-Brief-Introduction
