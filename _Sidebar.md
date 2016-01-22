@@ -6,3 +6,5 @@
  * [[Database object types]]
  * [[SQL parsing]]
  * [[SQL Execution Plan]]
+* SQL Model
+ * [[DeveelDB SQL Dialect|SQL_Dialect]]
