@@ -8,3 +8,5 @@
  * [[SQL Execution Plan]]
 * SQL Model
  * [[DeveelDB SQL Dialect|SQL-Dialect]]
+ * [[Data Types|SQL-Types]]
+ * [[Routines (Functions and Procedures)|Routines]]
