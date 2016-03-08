@@ -7,4 +7,4 @@
  * [[SQL parsing]]
  * [[SQL Execution Plan]]
 * SQL Model
- * [[DeveelDB SQL Dialect|SQL_Dialect]]
+ * [[DeveelDB SQL Dialect|SQL-Dialect]]
