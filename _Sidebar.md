@@ -1,5 +1,7 @@
 ## DeveelDB 2.0
 
+* Getting Started
+  * [[Embedded Usage|Getting Started Embedded]]
 * Basic Principles
  * [[Operative Contexts|Basic Principles (Contexts)]]
  * [[Transactions]]
