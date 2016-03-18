@@ -94,3 +94,37 @@ var count = Query.Insert(tableName, columns, values.ToArray());
 ### Programmatic Statements
 
 ### SQL Compiled Statements
+
+## A Working Example
+
+To sum it all up, a possible usage scenario would be the following
+
+``` csharp
+
+var db = Database.New("testdb", "SA", "12345");
+
+using(var session = db.CreateSession("SA", "12345")) {
+    using(var query = session.CreateQuery()) {
+        query.CreateTable("test", new [] { 
+            new SqlTableColumn("a", PrimitiveTypes.Integer()),
+            new SqlTableColumn("b", PrimitiveTypes.VarChar(), true)
+        });
+        query.AddPrimaryKey("test", "a");
+
+        var values = new List<SqlExpression[]> {
+            new[] {
+                SqlExpression.Constant("Antonello"),
+                SqlExpression.Constant("Provenzano"),
+                SqlExpression.Constant(true)
+            },
+            new [] {
+                SqlExpression.Constant("Mart"),
+                SqlExpression.Constant("Roosmaa"),
+                SqlExpression.Constant(false)
+            }
+        };
+        Query.Insert(tableName, columns, values.ToArray());
+        Query.Commit();
+    }
+}
+```
