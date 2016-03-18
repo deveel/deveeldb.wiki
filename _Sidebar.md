@@ -2,6 +2,7 @@
 
 * Getting Started
   * [[Embedded Usage|Getting Started Embedded]]
+  * [[ADO.NET Client|Getting Started ADO.NET]]
 * Basic Principles
  * [[Operative Contexts|Basic Principles (Contexts)]]
  * [[Transactions]]
