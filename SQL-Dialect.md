@@ -83,7 +83,7 @@
 
 ### CREATE ROLE
 
-#### DROP ROLE
+### DROP ROLE
 
 ### GRANT
 
