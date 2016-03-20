@@ -71,7 +71,19 @@
 
 ### UPDATE
 
+### SHOW
+
 ## Data Control Labguage (DCL)
+
+### CREATE USER
+
+### DROP USER
+
+### ALTER USER
+
+### CREATE ROLE
+
+#### DROP ROLE
 
 ### GRANT
 
