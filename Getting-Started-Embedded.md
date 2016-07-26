@@ -93,7 +93,64 @@ var count = Query.Insert(tableName, columns, values.ToArray());
 
 ### Programmatic Statements
 
+The concept of _statement_ is generic and can be defined as a single instruction to a system, that is executed within a context. **DeveelDB** implements a set of code statements to support the SQL model (eg. `CREATE TABLE`, `SELECT`, `INSERT`, etc.), which are derived from `SqlStatement` class.
+
+Implementations of SQL statements in code are composed of three main components:
+1. Metadata - properties required to instruct the system about the statement to execute
+2. Preparation - routines executed to prepare a statement for its execution
+3. Execution - the execution plan of the prepared statement within the system
+
+**DeveelDB** supports the definition and execution of custom defined statement
+
+``` csharp
+// Create a table statement object
+var statement = new CreateStatement("test_table", new[] {
+                                            new SqlTableColumn("id", PrimitiveTypes.Integer()) {
+                                                IsNotNull = true,
+                                                IsIdentity = true
+                                            },
+                                            new SqlTableColumn("name", PrimitiveTypes.Integer())
+                                        });
+```
+
+A major advantage of working with a statement object can be stored as binary or to build a statement plan  dynamically from code, instead of using strings.
+
+To execute a statement all that one has to do is simply
+
+``` csharp
+
+// execute the statement within the query
+
+query.ExecuteStatement(statement);
+
+````
+
+... or alternatively ...
+
+``` csharp
+
+// or from the statement itself
+
+statement.Execute(query);
+
+```
+
+#### Preparation
+
+Invoking the statement execution will trigger the preparation of the statement, if this is preparable: this means that the expressions contained in the statement will be reduced (eg. variables resolved, query parameters replaced, etc.), and the statement metadata will be prepared (eg. partial object names will be resolved against current schema, type references will be resolved, etc.).
+
+In some cases, a statement is prepared into another instance of statement (eg. `SelectStatement` is prepared into a `SelectStatement.Prepared`, that includes the evaluated query plan): because of this reason, if you want to save the statement in its prepared form, it is never safe to cast the result of the preparation to determined type.
+
 ### SQL Compiled Statements
+
+Being a system based on a language model well defined (ANSI SQL-99), **DeveelDB** supports the execution of statements expressed in string format, that follow the SQL standard.
+
+``` csharp
+
+// this will create a cursor that can be iterated
+var result = query.ExecuteStatement("SELECT a.id, b.* FROM table1 a, table2 b WHERE a.date > '2015-04-07'");
+
+```
 
 ## A Working Example
 
