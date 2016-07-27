@@ -7,7 +7,6 @@
  * [[Operative Contexts|Basic Principles (Contexts)]]
  * [[Transactions]]
  * [[Database object types]]
- * [[SQL parsing]]
  * [[SQL Execution Plan]]
 * SQL Model
  * [[DeveelDB SQL Dialect|SQL-Dialect]]
