@@ -14,7 +14,7 @@
  * [[Data Types|SQL-Types]]
  * [[Routines (Functions and Procedures)|Routines]]
 * Collaborate
- * [[Development of the Core|Collaborate-Kernel]]
- * [[External Contributions|Collaborate-Contribute]]
- * [[Bug Reporting|Collaborate-Bug-Report]]
- * [[Documentation|Collaborate-Document]]
+ * [[Kernel Development|Collaborate#Kernel Development]]
+ * [[External Contributions|Collaborate#External Contributions]]
+ * [[Bug Reporting|Collaborate#Bug Report]]
+ * [[Documentation|Collaborate#Document]]
