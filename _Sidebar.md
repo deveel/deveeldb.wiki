@@ -13,3 +13,8 @@
  * [[DeveelDB SQL Dialect|SQL-Dialect]]
  * [[Data Types|SQL-Types]]
  * [[Routines (Functions and Procedures)|Routines]]
+* Collaborate
+ * [[Development of the Core|Collaborate-Kernel]]
+ * [[External Contributions|Collaborate-Contribute]]
+ * [[Bug Reporting|Collaborate-Bug-Report]]
+ * [[Documentation|Collaborate-Document]]
